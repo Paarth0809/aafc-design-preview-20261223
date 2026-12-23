@@ -1151,3 +1151,17 @@
 }
 @media (max-width: 1280px) { .home_consultation__JalVS::before { display: none; } }
 
+/* A clear next step, not three inline links competing for attention. */
+.home_profileLinks__CdOhf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .55rem 1.4rem;
+  margin-top: 1.15rem;
+}
+.home_profileLinks__CdOhf > a { width: -moz-fit-content; width: fit-content; min-height: 36px; align-items: center; }
+@media(max-width:600px) {
+  .home_profileLinks__CdOhf { display:grid; grid-gap:.35rem; gap:.35rem; }
+  .home_profileLinks__CdOhf > a { min-height:44px; }
+}
+
