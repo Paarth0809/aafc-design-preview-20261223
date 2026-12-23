@@ -1280,3 +1280,119 @@ html:has(.review-reading-dialog[open]) { overflow: hidden; scrollbar-gutter: sta
   box-shadow: none;
 }
 
+
+/* Blog journal: generous spreads, quieter two-column rhythm, and motion
+   contained within the photographs rather than layout-shifting cards. */
+.public-site .blog-index .editorial-post-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 4.5vw, 4.25rem) clamp(1.5rem, 4vw, 3.25rem);
+}
+.public-site .blog-index .post-feature {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  align-items: center;
+}
+.public-site .blog-index .post-feature .thumb { aspect-ratio: 16 / 10; }
+.public-site .blog-index .editorial-post-card .thumb { aspect-ratio: 16 / 10; margin-bottom: 1.35rem; }
+.public-site .blog-index .editorial-post-card h2 {
+  font-size: clamp(1.65rem, 2.45vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  margin: .48rem 0 .8rem;
+  text-wrap: pretty;
+}
+.public-site .blog-index .editorial-post-card .post-card-copy > p { line-height: 1.65; font-size: 1rem; }
+.public-site .blog-index .editorial-post-card.is-closing-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  grid-gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: clamp(2rem, 4.5vw, 3.5rem);
+}
+.public-site .blog-index .is-closing-feature .thumb { margin: 0; }
+.public-site .blog-index :is(.editorial-post-card,.post-feature) .thumb img {
+  transition: transform .55s cubic-bezier(.2,.7,.25,1);
+}
+.public-site .blog-index :is(.editorial-post-card,.post-feature):is(:hover,:focus-within) .thumb img { transform: scale(1.045); }
+.public-site .blog-index :is(.editorial-post-card,.post-feature) h2 a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--public-gold),var(--public-gold)) no-repeat left bottom / 0 1px;
+  transition: background-size .34s ease, color .22s ease;
+}
+.public-site .blog-index :is(.editorial-post-card,.post-feature):is(:hover,:focus-within) h2 a {
+  background-size: 100% 1px;
+}
+.public-site .blog-index :is(.editorial-post-card,.post-feature) h2 a:active { opacity: .78; }
+.public-site .blog-index .chip { transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease; }
+.public-site .blog-index .chip:hover { transform: translateY(-1px); }
+@media(max-width: 900px) {
+  .public-site .blog-index .post-feature,
+  .public-site .blog-index .editorial-post-card.is-closing-feature { grid-template-columns: minmax(0,1fr); gap: 1.35rem; }
+}
+@media(max-width: 620px) {
+  .public-site .blog-index .editorial-post-grid { grid-template-columns: minmax(0,1fr); gap: 2.6rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .public-site .blog-index :is(.editorial-post-card,.post-feature) .thumb img,
+  .public-site .blog-index :is(.editorial-post-card,.post-feature) h2 a,
+  .public-site .blog-index .chip { transition: none; transform:none !important; }
+}
+
+/* Shared micro-interactions: only visible elements animate, never a full
+   scrolling page. Fine pointers get tactile zoom; keyboard and touch stay clear. */
+.public-site .page-header h1,
+.public-site .hero h1,
+.public-site .article-editorial .article-header h1 {
+  animation: advisor-soft-arrive .48s cubic-bezier(.2,.7,.25,1) backwards;
+}
+.public-site .page-header .lead,
+.public-site .hero-copy {
+  animation: advisor-soft-arrive .52s .045s cubic-bezier(.2,.7,.25,1) backwards;
+}
+.public-site .page-header-split figure {
+  animation: advisor-soft-arrive .56s .075s cubic-bezier(.2,.7,.25,1) backwards;
+}
+.public-site .site-page-entry:has(.blog-index) .page-header h1,
+.public-site .site-page-entry:has(.blog-index) .page-header .lead { animation: none; }
+@keyframes advisor-soft-arrive {
+  from { opacity: .42; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+.public-site .reveal { transition-duration: .48s; }
+.public-site .blog-index .post-feature { align-items: start; }
+.public-site .text-link {
+  text-decoration: none;
+  background: linear-gradient(var(--public-gold),var(--public-gold)) no-repeat left bottom / 0 1px;
+  transition: background-size .34s ease, color .22s ease;
+}
+.public-site .text-link:is(:hover,:focus-visible) { background-size: 100% 1px; }
+.public-site .nav-link::after { transition-duration: .34s; }
+.public-site .accordion[open] .accordion-body,
+.public-site .accordion[open] .answer { animation-duration: .36s; }
+@media (hover: hover) and (pointer: fine) {
+  .public-site .hc-stage .hc-slide img,
+  .public-site .post-card .thumb img,
+  .public-site .post-feature .thumb img {
+    transition: transform .55s cubic-bezier(.2,.7,.25,1);
+  }
+  .public-site .hc-stage:hover .hc-slide[data-active] img { transform: scale(1.035); }
+  .public-site :is(.post-card,.post-feature):hover .thumb img { transform: scale(1.045); }
+  .public-site img.photo:not([data-reveal-pending='true']):not(.hc-slide img):not(.thumb img):not(.article-editorial .prose img) {
+    transition: transform .48s cubic-bezier(.2,.7,.25,1), opacity .48s ease;
+  }
+  .public-site img.photo:not([data-reveal-pending='true']):not(.hc-slide img):not(.thumb img):not(.article-editorial .prose img):hover { transform: scale(1.012); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-site .page-header h1, .public-site .page-header .lead,
+  .public-site .hero h1, .public-site .hero-copy,
+  .public-site .page-header-split figure, .public-site .article-editorial .article-header h1 {
+    animation: none !important;
+  }
+  .public-site .hc-stage .hc-slide img, .public-site img.photo,
+  .public-site .text-link, .public-site .nav-link::after { transition: none !important; transform: none !important; }
+  .public-site .nav-link:not(:hover):not([aria-current='page']):not(.is-active)::after { transform: scaleX(0) !important; }
+}
+
